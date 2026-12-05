@@ -4,7 +4,7 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 CODE_DIR="$(cd "${SCRIPT_DIR}/.." && pwd)"
 
-VENV_PATH="${VENV_PATH:-/home/maximus_nhonlearningcode/Workspace/venv/.venv_Test/bin/activate}"
+VENV_PATH="${VENV_PATH:-${CODE_DIR}/.venv/bin/activate}"
 E2E_API_HOST="${E2E_API_HOST:-127.0.0.1}"
 E2E_API_PORT="${E2E_API_PORT:-8000}"
 
