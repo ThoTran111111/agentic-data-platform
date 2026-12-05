@@ -10,7 +10,7 @@ readme = "README.md"
 requires-python = ">=3.11"
 license = { text = "MIT" }
 authors = [
-  { name = "Data Platform Team" }
+  { name = "Trần Phú Thọ" }
 ]
 dependencies = [
   "fastapi>=0.111.0",
