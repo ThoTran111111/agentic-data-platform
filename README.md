@@ -467,18 +467,8 @@ make precommit-run
 
 ## Tài liệu báo cáo
 
-- Báo cáo cuối kỳ (.docx): [BaoCao_OlistAgenticDataPlatform.docx](BaoCao_OlistAgenticDataPlatform.docx) — 5 chương · 19 bảng · 16 H1 · 42 H2
-- Script sinh báo cáo tự động: [scripts/gen_report_v2.py](scripts/gen_report_v2.py)
-- Sửa nội dung báo cáo:
-
-```bash
-# Edit gen_report_v2.py rồi:
-docker exec olist-api pip install python-docx -q
-docker exec olist-api python3 /opt/project/scripts/gen_report_v2.py
-# → data/BaoCao_OlistAgenticDataPlatform.docx được ghi đè
-```
-
----
+- Báo cáo đồ án tốt nghiệp (.docx): [BaoCao_OlistAgenticDataPlatform.docx](BaoCao_OlistAgenticDataPlatform.docx)
+- Sinh viên thực hiện: Trần Phú Thọ · Giảng viên hướng dẫn: TS. Trịnh Thanh Sơn
 
 ## Lời cảm ơn
 
