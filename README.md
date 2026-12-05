@@ -300,12 +300,14 @@ agentic-data-platform/
 ├── data/                        ─ Olist CSVs + auth.db + chat.db (gitignored)
 ├── images/                      ─ Ảnh dùng trong báo cáo + README
 ├── scripts/
-│   ├── gen_report_v2.py         ─ Sinh báo cáo .docx tự động
-│   └── bootstrap_data.sh
+│   ├── bootstrap_data.sh
+│   ├── create_schemas.sql
+│   ├── run_e2e.sh
+│   └── run_full_pipeline.sh
 ├── docs/
 │   └── cloudflare_access.md
+├── BaoCao_OlistAgenticDataPlatform.docx ─ Báo cáo khóa luận
 ├── docker-compose.yml
-├── docker-compose.override.yml  ─ LXC host-network (gitignored mẫu)
 └── pyproject.toml
 ```
 
@@ -392,7 +394,7 @@ Log sẽ hiện xen kẽ `INFO POST /chat/stream 200 OK` với `emit_tool(sql_ag
 
 ## Hiệu năng
 
-Đo trên LXC Proxmox · Intel Xeon 6 vCore · 16 GB RAM · Gemini 2.5 Flash · n=30 query/intent.
+Số liệu tham khảo, đo với Gemini 2.5 Flash · n=30 query/intent.
 
 | Intent | p50 | p95 | p99 |
 | --- | :-: | :-: | :-: |
@@ -427,19 +429,6 @@ Route trong Cloudflare Tunnel UI → "Published application routes":
 
 Khuyến nghị bật **Cloudflare Access Policy** cho mọi route public.
 
-### LXC Proxmox host-network override
-
-Trên Proxmox LXC container, IPv6 dual-stack đôi khi không bind được. Dùng [docker-compose.override.yml](docker-compose.override.yml):
-
-```yaml
-services:
-  api:
-    network_mode: host
-    environment:
-      UVICORN_HOST: "::"
-      UVICORN_PORT: "8000"
-```
-
 ### Manual rebuild data pipeline
 
 ```bash
@@ -467,8 +456,9 @@ make precommit-run
 
 ## Tài liệu báo cáo
 
-- Báo cáo đồ án tốt nghiệp (.docx): [BaoCao_OlistAgenticDataPlatform.docx](BaoCao_OlistAgenticDataPlatform.docx)
-- Sinh viên thực hiện: Trần Phú Thọ · Giảng viên hướng dẫn: TS. Trịnh Thanh Sơn
+- Báo cáo khóa luận (.docx): [BaoCao_OlistAgenticDataPlatform.docx](BaoCao_OlistAgenticDataPlatform.docx)
+
+---
 
 ## Lời cảm ơn
 
