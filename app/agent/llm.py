@@ -73,7 +73,7 @@ def get_chat_llm() -> Any | None:
             base_url="https://openrouter.ai/api/v1",
             temperature=settings.temperature,
             default_headers={
-                "HTTP-Referer": "https://github.com/maximus-nhon/agentic-data-platform",
+                "HTTP-Referer": "github.com/ThoTran111111/agentic-data-platform",
                 "X-Title": "Olist AI Data Platform",
             },
         )
