@@ -22,7 +22,7 @@ interface LandingProps {
   onEnter: () => void;
 }
 
-const SOURCE_URL = "https://github.com/nhonhoccode/agentic-data-platform";
+const SOURCE_URL = "https://github.com/ThoTran111111/agentic-data-platform";
 
 const TECH_BADGES = [
   "LangGraph",
@@ -543,7 +543,7 @@ function Footer() {
           className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-tight text-white hover:text-pink-300"
         >
           <Github className="h-3.5 w-3.5" strokeWidth={3} />
-          github.com/nhonhoccode/agentic-data-platform
+          github.com/ThoTran111111/agentic-data-platform
         </a>
       </div>
     </footer>
