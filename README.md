@@ -15,7 +15,7 @@ _Per-tool SSE timeline · Tavily Web Search có Domain Filter + Cache · Chat Hi
 ## Mục lục
 
 - [Giới thiệu](#giới-thiệu)
-- [Thành viên nhóm](#thành-viên-nhóm)
+- [Tác giả](#tác-giả)
 - [Tính năng chính](#tính-năng-chính)
 - [Kiến trúc hệ thống](#kiến-trúc-hệ-thống)
 - [Demo giao diện](#demo-giao-diện)
@@ -46,26 +46,20 @@ Hệ thống được tổ chức theo kiến trúc **3 tầng**:
 
 ---
 
-## Thành viên nhóm
+## Tác giả
 
-**Giảng viên hướng dẫn:** TS. Nguyễn Hữu Vũ
+**Sinh viên thực hiện:** Trần Phú Thọ · Lớp DHKHDL18A · Khoa Công nghệ Thông tin, Trường Đại học Công nghiệp TP. Hồ Chí Minh
 
-| # | Họ tên | Vai trò |
-| :-: | --- | --- |
-| 1 | **Võ Trọng Nhơn** | Nhóm trưởng · Agent core (LangGraph workflow, SSE per-tool timeline, domain filter, sub-graph self-correction) |
-| 2 | **Trần Xuân Diện** | Backend infrastructure · Auth (PBKDF2 + HMAC-SHA256), Tier-Based RBAC, slowapi rate limiting, FastAPI deps |
-| 3 | **Đỗ Tấn Đạt** | Frontend · React SPA (Landing, Login, Sidebar, Composer, ChatMessage, ToolTimeline, WebSearchResults, AdminPanel) |
-| 4 | **Nguyễn Đăng Tuấn Huy** | Data pipeline · dbt models (raw → staging → marts → serving, 40 tests), Qdrant RAG indexer, business glossary embedding |
-| 5 | **Trần Phú Thọ** | Testing + DevOps · 85 pytest unit tests, Docker Compose, Cloudflare Tunnel, host-network override cho LXC Proxmox |
+**Giảng viên hướng dẫn:** TS. Trịnh Thanh Sơn
 
 ---
 
 ## Tính năng chính
 
-- <img src="images/icons/bot.svg" width="18" alt="bot" /> **LangGraph multi-agent workflow** — manager-loop điều phối 7 sub-agent: `sql_agent` · `viz_agent` · `analytic_agent` · `time_series_agent` · `retrieval_agent` · `insight_agent` · `web_search_agent` · `chat_agent`
+- <img src="images/icons/bot.svg" width="18" alt="bot" /> **LangGraph multi-agent workflow** — manager-loop điều phối 8 sub-agent: `sql_agent` · `viz_agent` · `analytic_agent` · `time_series_agent` · `retrieval_agent` · `insight_agent` · `web_search_agent` · `chat_agent`
 - <img src="images/icons/bar-chart.svg" width="18" alt="chart" /> **NL2SQL** trên 4 bảng serving (`kpi_overview`, `kpi_monthly_sales`, `fct_sales_by_category`, `delivery_performance_monthly`) với **self-correction tối đa 3 vòng**
 - <img src="images/icons/trending-up.svg" width="18" alt="trending" /> **Auto visualization** — Viz sub-agent tự sinh Plotly spec (bar / line) với fix-bug 2 vòng
-- <img src="images/icons/search.svg" width="18" alt="search" /> **Hybrid RAG** — Qdrant lưu embedding cho 92 cột schema + 4 thuật ngữ business glossary (bge-m3 1024-dim hoặc Gemini gemini-embedding-001)
+- <img src="images/icons/search.svg" width="18" alt="search" /> **Hybrid RAG** — Qdrant lưu embedding cho 92 cột schema + 4 thuật ngữ business glossary (fastembed `paraphrase-multilingual-mpnet-base-v2` 768-dim hoặc Gemini `gemini-embedding-001`)
 - <img src="images/icons/globe.svg" width="18" alt="globe" /> **Tavily Web Search** có **Domain Filter** (LLM judge + keyword fallback) + cache SQLite TTL 24h, có nút "Vẫn tra cứu Internet" override
 - <img src="images/icons/zap.svg" width="18" alt="zap" /> **Per-tool SSE streaming** — frontend nhìn thấy từng tool đang chạy theo thời gian thực (start → done → error) qua `ContextVar` emitter, không block event loop
 - <img src="images/icons/shield-check.svg" width="18" alt="shield" /> **Tier-Based RBAC** ba bậc `basic / approved / admin` + AdminPanel inline để duyệt user
@@ -154,7 +148,7 @@ Bảng user với 3 nút tier (basic / approved / admin) + toggle is_admin bit. 
 ### Khởi động stack đầy đủ
 
 ```bash
-git clone https://github.com/nhonhoccode/agentic-data-platform.git
+git clone https://github.com/ThoTran111111/agentic-data-platform.git
 cd agentic-data-platform
 
 cp .env.example .env
@@ -214,7 +208,7 @@ LLM_PROVIDER=none
 # 2) Gemini
 LLM_PROVIDER=gemini
 GEMINI_API_KEY=your_gemini_key
-MODEL_API_BASE=gemini-2.0-flash
+MODEL_API_BASE=gemini-2.5-flash
 TEMPERATURE=0
 
 # 3) DeepSeek
@@ -243,7 +237,7 @@ WEB_SEARCH_MAX_RESULTS=5
 ### Embedding Provider
 
 ```env
-EMBEDDING_PROVIDER=gemini        # hoặc "bge-m3"
+EMBEDDING_PROVIDER=fastembed     # hoặc "gemini"
 GEMINI_EMBEDDING_MODEL=gemini-embedding-001
 ```
 
@@ -428,8 +422,8 @@ Route trong Cloudflare Tunnel UI → "Published application routes":
 
 | Hostname | Service |
 | --- | --- |
-| `api.votrongnhon.cloud` | `http://api:8000` |
-| `ui.votrongnhon.cloud` | `http://api:8000` |
+| `api.<ten-mien-cua-ban>` | `http://api:8000` |
+| `ui.<ten-mien-cua-ban>` | `http://api:8000` |
 
 Khuyến nghị bật **Cloudflare Access Policy** cho mọi route public.
 
@@ -488,7 +482,7 @@ docker exec olist-api python3 /opt/project/scripts/gen_report_v2.py
 
 ## Lời cảm ơn
 
-Nhóm xin chân thành cảm ơn **TS. Nguyễn Hữu Vũ** đã trực tiếp hướng dẫn, định hướng đề tài và góp ý kỹ thuật xuyên suốt quá trình triển khai. Cảm ơn quý thầy cô Khoa Công nghệ Thông tin — Trường Đại học Công nghiệp TP. Hồ Chí Minh đã truyền đạt kiến thức nền tảng về Cơ sở dữ liệu, Học máy, Xử lý ngôn ngữ tự nhiên và Kỹ thuật phần mềm.
+Em xin chân thành cảm ơn **TS. Trịnh Thanh Sơn** đã trực tiếp hướng dẫn, định hướng đề tài và góp ý kỹ thuật xuyên suốt quá trình thực hiện. Cảm ơn quý thầy cô Khoa Công nghệ Thông tin — Trường Đại học Công nghiệp TP. Hồ Chí Minh đã truyền đạt kiến thức nền tảng về Cơ sở dữ liệu, Học máy, Xử lý ngôn ngữ tự nhiên và Kỹ thuật phần mềm.
 
 Dự án sử dụng các công cụ và bộ dữ liệu mã nguồn mở: [LangGraph](https://github.com/langchain-ai/langgraph), [FastAPI](https://fastapi.tiangolo.com/), [Qdrant](https://qdrant.tech/), [dbt](https://www.getdbt.com/), [Tavily](https://tavily.com/), [Plotly](https://plotly.com/javascript/react/), [Olist Brazilian E-Commerce Public Dataset](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce).
 
@@ -497,6 +491,6 @@ Dự án sử dụng các công cụ và bộ dữ liệu mã nguồn mở: [Lan
 <div align="center">
 
 **© 2026 — Olist Agentic Data Platform**
-Nhóm 5 sinh viên DHKHDL18A · Khoa CNTT · ĐH Công nghiệp TP. HCM
+Sinh viên Trần Phú Thọ · DHKHDL18A · Khoa CNTT · ĐH Công nghiệp TP. HCM
 
 </div>
